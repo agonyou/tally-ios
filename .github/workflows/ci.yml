@@ -1,0 +1,22 @@
+name: CI
+
+# Every push runs the access-rule tests, not only main: work happens on branches until merged.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  access-rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      # Unquoted: the shell expands it.
+      - run: node --test capella/tests/*.test.mjs

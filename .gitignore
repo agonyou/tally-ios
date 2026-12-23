@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+build/
+.build/
+build_sim/
+build_device/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+__pycache__/
+# Secrets: the Capella API key and generated admin password
+provision.env
